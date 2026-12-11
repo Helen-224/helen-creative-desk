@@ -259,7 +259,7 @@ dialog video { display: block; width: 100%; max-height: 65dvh; background: #000;
 </main>
 <footer class="footer wrap">邱玉婷 / HELEN CREATIVE DESK</footer>
 <dialog id="player" aria-labelledby="film-title"><header><h2 id="film-title"></h2><form method="dialog"><button>关闭</button></form></header><video controls playsinline preload="metadata"></video></dialog>
-<script>
+<script type="module">
 const pointerMotion = window.matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
 for (const card of document.querySelectorAll('.project')) {
   const reset = () => {
@@ -284,11 +284,11 @@ const films = [
   ['倒计时之前', '倒计时之前.png', '倒计时之前.mp4'],
   ['洪水围城', '洪水围城.png', '洪水围城.mp4'],
   ['黑白之间', '黑白之间.png', '黑白之间.mp4', 'https://www.bilibili.com/video/BV1Shc6z7EjJ/', 'B站'],
-  ['暖宝宝', '暖宝宝.png', '暖宝宝 .mp4', 'https://v.douyin.com/Jd7DpULZIQA/', '抖音'],
+  ['暖宝宝', '暖宝宝.png', '暖宝宝 .mp4', 'https://v.douyin.com/by4kNE6M7M8/', '抖音'],
   ['疯子新娘', '疯子新娘.png', '疯子新娘~1.mp4', 'https://v.douyin.com/Jd7DpULZIQA/', '抖音'],
   ['没有回复的消息', '没有回复的消息.png', '没有回复的消息 ~1.mp4', 'https://v.douyin.com/wj3dmQkyE7Q/', '抖音']
 ];
-const media = 'media/ai-visual-works/';
+const media = import.meta.env.BASE_URL + 'media/ai-visual-works/';
 const dialog = document.querySelector('#player');
 const video = dialog.querySelector('video');
 for (const [title, poster, file, url, platform] of films) {
