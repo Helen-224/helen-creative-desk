@@ -279,30 +279,38 @@ for (const card of document.querySelectorAll('.project')) {
 }
 
 const films = [
-  ['白色迁徙', '白色迁徙.jpg', '白色迁徙~1.mp4'],
-  ['黑暗森林', '黑暗森林.png', '黑暗森林.mp4'],
+  ['白色迁徙', '白色迁徙.jpg', '白色迁徙~1.mp4', 'https://www.bilibili.com/video/BV1C8PrzmETg/', 'B站'],
+  ['黑暗森林', '黑暗森林.png', '黑暗森林.mp4', 'https://www.bilibili.com/video/BV1336eBLEuX/', 'B站'],
   ['倒计时之前', '倒计时之前.png', '倒计时之前.mp4'],
   ['洪水围城', '洪水围城.png', '洪水围城.mp4'],
-  ['黑白之间', '黑白之间.png', '黑白之间.mp4'],
-  ['暖宝宝', '暖宝宝.png', '暖宝宝 .mp4'],
-  ['疯子新娘', '疯子新娘.png', '疯子新娘~1.mp4'],
-  ['没有回复的消息', '没有回复的消息.png', '没有回复的消息 ~1.mp4']
+  ['黑白之间', '黑白之间.png', '黑白之间.mp4', 'https://www.bilibili.com/video/BV1Shc6z7EjJ/', 'B站'],
+  ['暖宝宝', '暖宝宝.png', '暖宝宝 .mp4', 'https://v.douyin.com/Jd7DpULZIQA/', '抖音'],
+  ['疯子新娘', '疯子新娘.png', '疯子新娘~1.mp4', 'https://v.douyin.com/Jd7DpULZIQA/', '抖音'],
+  ['没有回复的消息', '没有回复的消息.png', '没有回复的消息 ~1.mp4', 'https://v.douyin.com/wj3dmQkyE7Q/', '抖音']
 ];
 const media = 'media/ai-visual-works/';
 const dialog = document.querySelector('#player');
 const video = dialog.querySelector('video');
-for (const [title, poster, file] of films) {
-  const button = document.createElement('button');
+for (const [title, poster, file, url, platform] of films) {
+  const button = document.createElement(url ? 'a' : 'button');
   button.className = 'film';
-  button.setAttribute('aria-label', '播放《' + title + '》');
+  button.setAttribute('aria-label', url ? '在' + platform + '观看《' + title + '》（新窗口）' : '播放《' + title + '》');
+  if (url) {
+    button.href = url;
+    button.target = '_blank';
+    button.rel = 'noopener noreferrer';
+    button.style.textDecoration = 'none';
+  } else {
+    button.type = 'button';
+  }
   const image = new Image();
   image.src = media + 'posters/' + poster;
   image.alt = '';
   image.loading = 'lazy';
   const label = document.createElement('span');
-  label.textContent = title + '　↗';
+  label.textContent = title + (url ? '　· ' + platform + ' ↗' : '　▶');
   button.append(image, label);
-  button.addEventListener('click', () => {
+  if (!url) button.addEventListener('click', () => {
     dialog.querySelector('h2').textContent = title;
     video.poster = image.src;
     video.src = media + 'videos/' + file;
